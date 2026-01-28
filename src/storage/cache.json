@@ -1,0 +1,217 @@
+{
+  "vercel/next.js": {
+    "issues": [
+      {
+        "id": 3860138028,
+        "title": "[backport][ci] Make gh auth status optional when triggering a release",
+        "body": "Backports https://github.com/vercel/next.js/pull/89098\r\nPart of Closes https://linear.app/vercel/issue/NAR-753/",
+        "html_url": "https://github.com/vercel/next.js/pull/89100",
+        "created_at": "2026-01-27T11:32:17Z"
+      },
+      {
+        "id": 3860127241,
+        "title": "Fix/zlib mem node",
+        "body": "- What?\r\nFixes zlib memory leak in Node.js 24 when requests are aborted.\r\n\r\n- Why?\r\nCompression streams weren't cleaned up on abort, causing memory to accumulate.\r\n\r\n- How?\r\nDestroy the response on request abort/close to clean up compression streams.\r\n\r\nCloses NEXT-\r\nfixes: #89091\r\n",
+        "html_url": "https://github.com/vercel/next.js/pull/89099",
+        "created_at": "2026-01-27T11:29:11Z"
+      },
+      {
+        "id": 3860125554,
+        "title": "[ci] Make `gh auth status` optional when triggering a release",
+        "body": "Closes https://linear.app/vercel/issue/NAR-753/\r\n\r\nTo debug issues like https://github.com/vercel/next.js/actions/runs/21368451191 further.\r\n\r\nBackport: https://github.com/vercel/next.js/pull/89100",
+        "html_url": "https://github.com/vercel/next.js/pull/89098",
+        "created_at": "2026-01-27T11:28:40Z"
+      },
+      {
+        "id": 3859643602,
+        "title": "zlib memory leak Node.js 24",
+        "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/izorg/next-app\n\n### To Reproduce\n\n1. Use Node.js version 24.13.0\n2. npm run build\n3. NODE_OPTIONS=--inspect ./node_modules/.bin/next start\n4. Follow http://localhost:3000/\n5. Call GC & make memory snapshot\n6. Run snippet in browser console:\n    ```js\n    const ATTEMPT_COUNT = 50\n    const ATTEMPT_TIMEOUT_MS = 10\n    const REQUEST_COUNT = 10\n    const REQUEST_TIMEOUT_MS = 500\n    \n    for await (const attemptIndex of Array.from({ length: ATTEMPT_COUNT }).keys()) {\n      for (const requestIndex of Array.from({ length: REQUEST_COUNT }).keys()) {\n        fetch('http://localhost:3000/', {\n          signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),\n        })\n      }\n    \n      await new Promise((resolve) => {\n        setTimeout(resolve, ATTEMPT_TIMEOUT_MS)\n      })\n    }\n    ```\n7. Call GC & make memory snapshot\n8. Compare snapshots and see Node / zlib_memory positive delta\n\n### Current vs. Expected behavior\n\nExpect memory to still more or less on the same level\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: darwin\n  Arch: arm64\n  Version: Darwin Kernel Version 25.2.0: Tue Nov 18 21:07:05 PST 2025; root:xnu-12377.61.12~1/RELEASE_ARM64_T6020\n  Available memory (MB): 32768\n  Available CPU cores: 12\nBinaries:\n  Node: 24.13.0\n  npm: 11.6.2\n  Yarn: 1.22.22\n  pnpm: 10.28.2\nRelevant Packages:\n  next: 16.1.5 // Latest available version is detected (16.1.5).\n  eslint-config-next: N/A\n  react: 19.2.4\n  react-dom: 19.2.4\n  typescript: 5.9.3\nNext.js Config:\n  output: N/A\n```\n\n### Which area(s) are affected? (Select all that apply)\n\nPerformance\n\n### Which stage(s) are affected? (Select all that apply)\n\nnext start (local)\n\n### Additional context\n\nI tested on 24.0.0 also, the issue is still there. I tested on lates 22.22.0 and there is no issue with zlib.",
+        "html_url": "https://github.com/vercel/next.js/issues/89091",
+        "created_at": "2026-01-27T09:24:50Z"
+      },
+      {
+        "id": 3859288527,
+        "title": "Fix the misalignment of line numbers in comment URLs",
+        "body": "[This comment was written on 2023-02-06](https://github.com/vercel/next.js/commit/a1c64d5b79f3e310b834f01f03c818060dde570f#diff-4e49485fbe4efd31441a3c018549e336037518dd5189b69f6b60e2adec188049R5). Updated the links to reflect the correct commit hash.\r\n",
+        "html_url": "https://github.com/vercel/next.js/pull/89086",
+        "created_at": "2026-01-27T07:50:02Z"
+      },
+      {
+        "id": 3859152626,
+        "title": "Update Rspack development test manifest",
+        "body": "This auto-generated PR updates the development integration test manifest used when testing Rspack.",
+        "html_url": "https://github.com/vercel/next.js/pull/89084",
+        "created_at": "2026-01-27T07:06:15Z"
+      },
+      {
+        "id": 3859152550,
+        "title": "Update Rspack production test manifest",
+        "body": "This auto-generated PR updates the production integration test manifest used when testing Rspack.",
+        "html_url": "https://github.com/vercel/next.js/pull/89083",
+        "created_at": "2026-01-27T07:06:13Z"
+      },
+      {
+        "id": 3858939338,
+        "title": "Turbopack: Define `Effect` as a trait instead of a closure",
+        "body": "This switches effects (special `Collectible`s used to defer file writes) from using a closure representation to using a trait representation.\n\nThis makes constructing effects a little more annoying, but it ensures that we'll be able to correctly implement `TraceRawVcs` on these in a subsequent PR.\n\nChanges to `turbo-tasks/src/effect.rs` were done by hand, an LLM was used for updating the two callsites.",
+        "html_url": "https://github.com/vercel/next.js/pull/89080",
+        "created_at": "2026-01-27T05:46:36Z"
+      },
+      {
+        "id": 3858746795,
+        "title": "Validate machine",
+        "body": "<!-- Thanks for opening a PR! Your contribution is much appreciated.\r\nTo make sure your PR is handled as smoothly as possible we request that you follow the checklist sections below.\r\nChoose the right checklist for the change(s) that you're making:\r\n\r\n## For Contributors\r\n\r\n### Improving Documentation\r\n\r\n- Run `pnpm prettier-fix` to fix formatting issues before opening the PR.\r\n- Read the Docs Contribution Guide to ensure your contribution follows the docs guidelines: https://nextjs.org/docs/community/contribution-guide\r\n\r\n### Fixing a bug\r\n\r\n- Related issues linked using `fixes #number`\r\n- Tests added. See: https://github.com/vercel/next.js/blob/canary/contributing/core/testing.md#writing-tests-for-nextjs\r\n- Errors have a helpful link attached, see https://github.com/vercel/next.js/blob/canary/contributing.md\r\n\r\n### Adding a feature\r\n\r\n- Implements an existing feature request or RFC. Make sure the feature request has been accepted for implementation before opening a PR. (A discussion must be opened, see https://github.com/vercel/next.js/discussions/new?category=ideas)\r\n- Related issues/discussions are linked using `fixes #number`\r\n- e2e tests added (https://github.com/vercel/next.js/blob/canary/contributing/core/testing.md#writing-tests-for-nextjs)\r\n- Documentation added\r\n- Telemetry added. In case of a feature if it's used or not.\r\n- Errors have a helpful link attached, see https://github.com/vercel/next.js/blob/canary/contributing.md\r\n\r\n\r\n## For Maintainers\r\n\r\n- Minimal description (aim for explaining to someone not on the team to understand the PR)\r\n- When linking to a Slack thread, you might want to share details of the conclusion\r\n- Link both the Linear (Fixes NEXT-xxx) and the GitHub issues\r\n- Add review comments if necessary to explain to the reviewer the logic behind a change\r\n\r\n### What?\r\n\r\n### Why?\r\n\r\n### How?\r\n\r\nCloses NEXT-\r\nFixes #\r\n\r\n-->\r\n",
+        "html_url": "https://github.com/vercel/next.js/pull/89078",
+        "created_at": "2026-01-27T04:24:58Z"
+      },
+      {
+        "id": 3858727569,
+        "title": "dev prefetch validation [WIP]",
+        "body": null,
+        "html_url": "https://github.com/vercel/next.js/pull/89077",
+        "created_at": "2026-01-27T04:16:29Z"
+      },
+      {
+        "id": 3858276338,
+        "title": "Create a new compaction mechanism to ensure the TaskCache functions properly",
+        "body": "<!-- Thanks for opening a PR! Your contribution is much appreciated.\nTo make sure your PR is handled as smoothly as possible we request that you follow the checklist sections below.\nChoose the right checklist for the change(s) that you're making:\n\n## For Contributors\n\n### Improving Documentation\n\n- Run `pnpm prettier-fix` to fix formatting issues before opening the PR.\n- Read the Docs Contribution Guide to ensure your contribution follows the docs guidelines: https://nextjs.org/docs/community/contribution-guide\n\n### Fixing a bug\n\n- Related issues linked using `fixes #number`\n- Tests added. See: https://github.com/vercel/next.js/blob/canary/contributing/core/testing.md#writing-tests-for-nextjs\n- Errors have a helpful link attached, see https://github.com/vercel/next.js/blob/canary/contributing.md\n\n### Adding a feature\n\n- Implements an existing feature request or RFC. Make sure the feature request has been accepted for implementation before opening a PR. (A discussion must be opened, see https://github.com/vercel/next.js/discussions/new?category=ideas)\n- Related issues/discussions are linked using `fixes #number`\n- e2e tests added (https://github.com/vercel/next.js/blob/canary/contributing/core/testing.md#writing-tests-for-nextjs)\n- Documentation added\n- Telemetry added. In case of a feature if it's used or not.\n- Errors have a helpful link attached, see https://github.com/vercel/next.js/blob/canary/contributing.md\n\n\n## For Maintainers\n\n- Minimal description (aim for explaining to someone not on the team to understand the PR)\n- When linking to a Slack thread, you might want to share details of the conclusion\n- Link both the Linear (Fixes NEXT-xxx) and the GitHub issues\n- Add review comments if necessary to explain to the reviewer the logic behind a change\n\n### What?\n\n### Why?\n\n### How?\n\nCloses NEXT-\nFixes #\n\n-->\n",
+        "html_url": "https://github.com/vercel/next.js/pull/89075",
+        "created_at": "2026-01-27T00:33:15Z"
+      },
+      {
+        "id": 3857801582,
+        "title": "Limit number of server action arguments to 1000",
+        "body": "This prevents stack overflow errors when malicious payloads include a large number of arguments.",
+        "html_url": "https://github.com/vercel/next.js/pull/89068",
+        "created_at": "2026-01-26T21:44:31Z"
+      },
+      {
+        "id": 3857791536,
+        "title": "Fix flaky prefetch-runtime test by waiting for elements",
+        "body": "# What\r\n\r\nFix some flaky tests.\r\n\r\n# How\r\n\r\nAdd some waits along the way.\r\n",
+        "html_url": "https://github.com/vercel/next.js/pull/89067",
+        "created_at": "2026-01-26T21:41:45Z"
+      },
+      {
+        "id": 3856986901,
+        "title": "CC Guide: Fix filenames, reduce line breaks",
+        "body": "Follow-up",
+        "html_url": "https://github.com/vercel/next.js/pull/89065",
+        "created_at": "2026-01-26T17:50:16Z"
+      },
+      {
+        "id": 3856858152,
+        "title": "docs: inline-css dev-action oriented",
+        "body": "Closes: https://linear.app/vercel/issue/DOC-5722/inlinecss-unclear-large-bundles-description",
+        "html_url": "https://github.com/vercel/next.js/pull/89064",
+        "created_at": "2026-01-26T17:14:08Z"
+      },
+      {
+        "id": 3856790241,
+        "title": "re-introduce partial fallback -> route upgrading",
+        "body": "<!-- Thanks for opening a PR! Your contribution is much appreciated.\nTo make sure your PR is handled as smoothly as possible we request that you follow the checklist sections below.\nChoose the right checklist for the change(s) that you're making:\n\n## For Contributors\n\n### Improving Documentation\n\n- Run `pnpm prettier-fix` to fix formatting issues before opening the PR.\n- Read the Docs Contribution Guide to ensure your contribution follows the docs guidelines: https://nextjs.org/docs/community/contribution-guide\n\n### Fixing a bug\n\n- Related issues linked using `fixes #number`\n- Tests added. See: https://github.com/vercel/next.js/blob/canary/contributing/core/testing.md#writing-tests-for-nextjs\n- Errors have a helpful link attached, see https://github.com/vercel/next.js/blob/canary/contributing.md\n\n### Adding a feature\n\n- Implements an existing feature request or RFC. Make sure the feature request has been accepted for implementation before opening a PR. (A discussion must be opened, see https://github.com/vercel/next.js/discussions/new?category=ideas)\n- Related issues/discussions are linked using `fixes #number`\n- e2e tests added (https://github.com/vercel/next.js/blob/canary/contributing/core/testing.md#writing-tests-for-nextjs)\n- Documentation added\n- Telemetry added. In case of a feature if it's used or not.\n- Errors have a helpful link attached, see https://github.com/vercel/next.js/blob/canary/contributing.md\n\n\n## For Maintainers\n\n- Minimal description (aim for explaining to someone not on the team to understand the PR)\n- When linking to a Slack thread, you might want to share details of the conclusion\n- Link both the Linear (Fixes NEXT-xxx) and the GitHub issues\n- Add review comments if necessary to explain to the reviewer the logic behind a change\n\n### What?\n\n### Why?\n\n### How?\n\nCloses NEXT-\nFixes #\n\n-->\n",
+        "html_url": "https://github.com/vercel/next.js/pull/89063",
+        "created_at": "2026-01-26T16:56:25Z"
+      },
+      {
+        "id": 3856644394,
+        "title": "'Mangle' exported names for smaller bundle sizes",
+        "body": "<!-- Thanks for opening a PR! Your contribution is much appreciated.\nTo make sure your PR is handled as smoothly as possible we request that you follow the checklist sections below.\nChoose the right checklist for the change(s) that you're making:\n\n## For Contributors\n\n### Improving Documentation\n\n- Run `pnpm prettier-fix` to fix formatting issues before opening the PR.\n- Read the Docs Contribution Guide to ensure your contribution follows the docs guidelines: https://nextjs.org/docs/community/contribution-guide\n\n### Fixing a bug\n\n- Related issues linked using `fixes #number`\n- Tests added. See: https://github.com/vercel/next.js/blob/canary/contributing/core/testing.md#writing-tests-for-nextjs\n- Errors have a helpful link attached, see https://github.com/vercel/next.js/blob/canary/contributing.md\n\n### Adding a feature\n\n- Implements an existing feature request or RFC. Make sure the feature request has been accepted for implementation before opening a PR. (A discussion must be opened, see https://github.com/vercel/next.js/discussions/new?category=ideas)\n- Related issues/discussions are linked using `fixes #number`\n- e2e tests added (https://github.com/vercel/next.js/blob/canary/contributing/core/testing.md#writing-tests-for-nextjs)\n- Documentation added\n- Telemetry added. In case of a feature if it's used or not.\n- Errors have a helpful link attached, see https://github.com/vercel/next.js/blob/canary/contributing.md\n\n\n## For Maintainers\n\n- Minimal description (aim for explaining to someone not on the team to understand the PR)\n- When linking to a Slack thread, you might want to share details of the conclusion\n- Link both the Linear (Fixes NEXT-xxx) and the GitHub issues\n- Add review comments if necessary to explain to the reviewer the logic behind a change\n\n### What?\n\n### Why?\n\n### How?\n\nCloses NEXT-\nFixes #\n\n-->\n",
+        "html_url": "https://github.com/vercel/next.js/pull/89060",
+        "created_at": "2026-01-26T16:17:57Z"
+      },
+      {
+        "id": 3856601891,
+        "title": "[turbopack] add a new hasher implementation to eliminate allocations",
+        "body": "We only store hashes for TaskTypes in the TaskCache keyspace, so this introduces an allocation free path to compute it. \n\nFor writing out the TaskCache this wont make much of a difference since we were reusing a scratch buffer, but this should eliminate a source of allocations from the read path.\n\nThis does of course cause a small binary size regression 1+848K)57M (160,952K) -> 158M (161,800K)  = +1M ( ",
+        "html_url": "https://github.com/vercel/next.js/pull/89059",
+        "created_at": "2026-01-26T16:06:42Z"
+      },
+      {
+        "id": 3856601745,
+        "title": "Create a per family configuration that will allow us to optimize the file sizes for our different file types.",
+        "body": "<!-- Thanks for opening a PR! Your contribution is much appreciated.\nTo make sure your PR is handled as smoothly as possible we request that you follow the checklist sections below.\nChoose the right checklist for the change(s) that you're making:\n\n## For Contributors\n\n### Improving Documentation\n\n- Run `pnpm prettier-fix` to fix formatting issues before opening the PR.\n- Read the Docs Contribution Guide to ensure your contribution follows the docs guidelines: https://nextjs.org/docs/community/contribution-guide\n\n### Fixing a bug\n\n- Related issues linked using `fixes #number`\n- Tests added. See: https://github.com/vercel/next.js/blob/canary/contributing/core/testing.md#writing-tests-for-nextjs\n- Errors have a helpful link attached, see https://github.com/vercel/next.js/blob/canary/contributing.md\n\n### Adding a feature\n\n- Implements an existing feature request or RFC. Make sure the feature request has been accepted for implementation before opening a PR. (A discussion must be opened, see https://github.com/vercel/next.js/discussions/new?category=ideas)\n- Related issues/discussions are linked using `fixes #number`\n- e2e tests added (https://github.com/vercel/next.js/blob/canary/contributing/core/testing.md#writing-tests-for-nextjs)\n- Documentation added\n- Telemetry added. In case of a feature if it's used or not.\n- Errors have a helpful link attached, see https://github.com/vercel/next.js/blob/canary/contributing.md\n\n\n## For Maintainers\n\n- Minimal description (aim for explaining to someone not on the team to understand the PR)\n- When linking to a Slack thread, you might want to share details of the conclusion\n- Link both the Linear (Fixes NEXT-xxx) and the GitHub issues\n- Add review comments if necessary to explain to the reviewer the logic behind a change\n\n### What?\n\n### Why?\n\n### How?\n\nCloses NEXT-\nFixes #\n\n-->\n",
+        "html_url": "https://github.com/vercel/next.js/pull/89058",
+        "created_at": "2026-01-26T16:06:40Z"
+      },
+      {
+        "id": 3856565857,
+        "title": "Next.js broken links",
+        "body": "<!-- Thanks for opening a PR! Your contribution is much appreciated.\nTo make sure your PR is handled as smoothly as possible we request that you follow the checklist sections below.\nChoose the right checklist for the change(s) that you're making:\n\n## For Contributors\n\n### Improving Documentation\n\n- [x] Run `pnpm prettier-fix` to fix formatting issues before opening the PR.\n- [x] Read the Docs Contribution Guide to ensure your contribution follows the docs guidelines: https://nextjs.org/docs/community/contribution-guide\n\n### Fixing a bug\n\n- Related issues linked using `fixes #number`\n- Tests added. See: https://github.com/vercel/next.js/blob/canary/contributing/core/testing.md#writing-tests-for-nextjs\n- Errors have a helpful link attached, see https://github.com/vercel/next.js/blob/canary/contributing.md\n\n### Adding a feature\n\n- Implements an existing feature request or RFC. Make sure the feature request has been accepted for implementation before opening a PR. (A discussion must be opened, see https://github.com/vercel/next.js/discussions/new?category=ideas)\n- Related issues/discussions are linked using `fixes #number`\n- e2e tests added (https://github.com/vercel/next.js/blob/canary/contributing/core/testing.md#writing-tests-for-nextjs)\n- Documentation added\n- Telemetry added. In case of a feature if it's used or not.\n- Errors have a helpful link attached, see https://github.com/vercel/next.js/blob/canary/contributing.md\n\n\n## For Maintainers\n\n- Minimal description (aim for explaining to someone not on the team to understand the PR)\n- When linking to a Slack thread, you might want to share details of the conclusion\n- Link both the Linear (Fixes NEXT-xxx) and the GitHub issues\n- Add review comments if necessary to explain to the reviewer the logic behind a change\n\n### What?\nThis PR fixes numerous broken documentation links within the `examples/` and `packages/next-codemod` directories.\n\n### Why?\nThe existing links pointed to outdated or incorrect paths in the Next.js documentation, leading to 404 errors or irrelevant content. This update ensures all referenced documentation links are accurate and functional.\n\n### How?\nThe following categories of links were systematically updated:\n- **Preview Mode Links**: Updated from `/docs/advanced-features/preview-mode` to `/docs/pages/guides/preview-mode`.\n- **Advanced Features Links**: Updated various paths related to Codemods, Multi-zones, Compiler/SWC, OpenTelemetry, Custom App/Document, Output file tracing, Module path aliases, and i18n routing to their current documentation locations (e.g., `/docs/app/guides/`, `/docs/architecture/`, `/docs/pages/`).\n- **API Routes Links**: Updated from `/docs/api-routes/introduction` to `/docs/pages/building-your-application/routing/api-routes`.\n- **Basic Features Links**: Updated paths related to Pages/Static Generation, Data fetching, ESLint, CSS support, and Static file serving to their current documentation locations (e.g., `/docs/pages/`).\n\nCloses NEXT-\nFixes #\n-->\n\n---\n[Slack Thread](https://vercel.slack.com/archives/C02F56A54LU/p1769418014857579?thread_ts=1769418014.857579&cid=C02F56A54LU)\n\n<a href=\"https://cursor.com/background-agent?bcId=bc-8d90d079-9890-4ad2-8e69-8ccab4935760\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/open-in-cursor-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/open-in-cursor-light.svg\"><img alt=\"Open in Cursor\" src=\"https://cursor.com/open-in-cursor.svg\"></picture></a>&nbsp;<a href=\"https://cursor.com/agents?id=bc-8d90d079-9890-4ad2-8e69-8ccab4935760\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/open-in-web-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/open-in-web-light.svg\"><img alt=\"Open in Web\" src=\"https://cursor.com/open-in-web.svg\"></picture></a>\n\n",
+        "html_url": "https://github.com/vercel/next.js/pull/89057",
+        "created_at": "2026-01-26T15:57:04Z"
+      },
+      {
+        "id": 3856187151,
+        "title": "useLayoutEffect context update causes local state reset in React 19",
+        "body": "### Verify canary release\n\n- [x] I verified that the issue exists in the latest Next.js canary release\n\n### Provide environment information\n\n```\nOperating System:\n  Platform: darwin\n  Arch: arm64\n  Version: Darwin Kernel Version 25.3.0\n\nBinaries:\n  Node: 22.x\n  npm: 10.x\n\nRelevant Packages:\n  next: 15.1.4\n  react: 19.0.0\n  react-dom: 19.0.0\n\nTurbopack: Enabled\n```\n\n### Which area(s) are affected?\n\nApp Router, Turbopack\n\n### Link to the code that reproduces this issue\n\nhttps://github.com/jpoindexter/nextjs-useLayoutEffect-state-reset\n\n### To Reproduce\n\n1. Clone the repo: `git clone https://github.com/jpoindexter/nextjs-useLayoutEffect-state-reset`\n2. `npm install`\n3. `npm run dev`\n4. Open http://localhost:3000\n5. Open browser console\n6. Click the \"EDIT\" button\n\n### Describe the Bug\n\nWhen a component uses `useLayoutEffect` to update React Context state (via a custom hook), and the component triggers a local state change, the local state appears to \"reset\" during the render cascade.\n\n**Console output on first click:**\n```\nClick: setIsEditing(true)\nRender: true    // Good - state changed!\nRender: false   // BAD - state reset!\n```\n\nThe context correctly receives the new state (right rail shows \"EDIT MODE ACTIVE\" briefly), but the component's local state reverts to its previous value.\n\n### Expected Behavior\n\n- `isEditing` becomes `true` and stays `true`\n- The edit form appears\n- Console shows only: `Render: true`\n\n### Actual Behavior\n\n- `isEditing` briefly becomes `true`, then resets to `false`\n- The edit form does NOT appear\n- Console shows `true` then `false`\n\n### Workaround\n\nChange `useLayoutEffect` to `useEffect` and wrap context updates in `startTransition`:\n\n```tsx\nuseEffect(() => {\n  startTransition(() => {\n    context?.setContent(content);\n  });\n  return () => {\n    startTransition(() => {\n      context?.setContent(null);\n    });\n  };\n}, [context, content, updateKey]);\n```\n\n### Additional Context\n\n- This bug does NOT occur in React 18\n- Page refresh works correctly (component mounts fresh with correct state)\n- The issue is specific to state transitions during `useLayoutEffect` context updates\n",
+        "html_url": "https://github.com/vercel/next.js/issues/89052",
+        "created_at": "2026-01-26T14:22:06Z"
+      },
+      {
+        "id": 3856182004,
+        "title": "url is considered as new if only a hash was changed from previous url",
+        "body": "<!-- Thanks for opening a PR! Your contribution is much appreciated.\r\nTo make sure your PR is handled as smoothly as possible we request that you follow the checklist sections below.\r\nChoose the right checklist for the change(s) that you're making: -->\r\n\r\n## For Contributors\r\n\r\n### Fixing a bug\r\n\r\n- Related issues linked using `fixes #88986`\r\n- Tests added: `test/e2e/app-dir/hash-navigation`\r\n- Errors have a helpful link attached\r\n\r\n## For Maintainers\r\n\r\n### What?\r\n\r\nFixes hash navigation when using `next/link` so that clicking a link to the same hash (e.g. `#section`) triggers scrolling again.\r\n\r\nPreviously, if the current URL already contained the same hash, Next.js treated it as a no-op and did not scroll.\r\n\r\n---\r\n\r\n### Why?\r\n\r\nThis breaks expected browser behavior and real user flows:\r\n\r\n- Users scroll away from a section\r\n- Click the same in-page link again\r\n- Nothing happens\r\n\r\nNative anchors scroll again, but Next’s router skipped navigation due to the `onlyAHashChange` logic.\r\n\r\nThis affects common patterns such as:\r\n- Table of contents links\r\n- In-page navigation menus\r\n- Documentation pages\r\n\r\n---\r\n\r\n### How?\r\n\r\nThe router logic was updated so that same-hash navigations are no longer ignored.\r\n\r\nInstead of treating identical hash changes as a no-op, the router now explicitly allows the navigation, ensuring scroll behavior is applied again.\r\n\r\n---\r\n\r\nCloses NEXT-\r\nFixes #88986\r\n",
+        "html_url": "https://github.com/vercel/next.js/pull/89051",
+        "created_at": "2026-01-26T14:20:44Z"
+      },
+      {
+        "id": 3855858700,
+        "title": "fix: Change command execution method for ESLint migration",
+        "body": "Refactor command execution to use execFileSync instead of execSync for migrating legacy ESLint config. fix this class of problem you should avoid constructing a single shell command string that includes environment- or user-controlled values and then passing it to `exec`/`execSync`. Instead, call the program directly and pass dynamic values as separate arguments, using APIs that do not invoke a shell (or, at minimum, do not concatenate the values into a single shell string). This ensures that special characters in paths or other inputs are not interpreted by the shell.\r\n\r\nFor this specific case in `packages/next-codemod/transforms/next-lint-to-eslint-cli.ts`, replace the interpolated command string:\r\n\r\n```ts\r\nconst command = `npx @eslint/migrate-config ${existingConfig.path}`\r\nconsole.log(`   Running \"${command}\" to convert legacy config...`)\r\nexecSync(command, {\r\n  cwd: projectRoot,\r\n  stdio: 'pipe',\r\n})\r\n```\r\n\r\nwith a form that uses `execSync`’s argument-array signature so no shell is involved. We already import `execSync` from `node:child_process`, so no new imports are needed. The updated code should look like:\r\n\r\n```ts\r\nconst command = 'npx'\r\nconst args = ['@eslint/migrate-config', existingConfig.path]\r\nconsole.log(\r\n  `   Running \"${command} ${args\r\n    .map((arg) => JSON.stringify(arg))\r\n    .join(' ')}\" to convert legacy config...`\r\n)\r\nexecSync(command, {\r\n  cwd: projectRoot,\r\n  stdio: 'pipe',\r\n  args,\r\n})\r\n```\r\n\r\nOr, more idiomatically, we can switch to `execFileSync` which takes `(file, args, options)`. Since adding a standard library import is allowed, the cleanest fix is to import `execFileSync` and use:\r\n\r\n```ts\r\nconst command = 'npx'\r\nconst args = ['@eslint/migrate-config', existingConfig.path]\r\nconsole.log(\r\n  `   Running \"${command} ${args\r\n    .map((arg) => JSON.stringify(arg))\r\n    .join(' ')}\" to convert legacy config...`\r\n)\r\nexecFileSync(command, args, {\r\n  cwd: projectRoot,\r\n  stdio: 'pipe',\r\n})\r\n```\r\n\r\nThis preserves behavior (still uses `npx @eslint/migrate-config <path>` in the same working directory) while ensuring the path is passed as a separate argument and never interpreted by a shell. We only need to modify the block around lines 1099–1106 and add the `execFileSync` import on line 3.\r\n",
+        "html_url": "https://github.com/vercel/next.js/pull/89045",
+        "created_at": "2026-01-26T12:53:37Z"
+      },
+      {
+        "id": 3855784679,
+        "title": "fix(docs): fix syntax issues in custom server example",
+        "body": "examples at page https://nextjs.org/docs/pages/guides/custom-server has syntax issues this pr fixes that",
+        "html_url": "https://github.com/vercel/next.js/pull/89042",
+        "created_at": "2026-01-26T12:32:22Z"
+      },
+      {
+        "id": 3855364456,
+        "title": "Turbopack: import with type should be handled via condition",
+        "body": "### What?\n\nThe rule system should handle the import as json",
+        "html_url": "https://github.com/vercel/next.js/pull/89035",
+        "created_at": "2026-01-26T10:23:41Z"
+      },
+      {
+        "id": 3854760576,
+        "title": "Update Rspack production test manifest",
+        "body": "This auto-generated PR updates the production integration test manifest used when testing Rspack.",
+        "html_url": "https://github.com/vercel/next.js/pull/89028",
+        "created_at": "2026-01-26T07:06:44Z"
+      },
+      {
+        "id": 3854760552,
+        "title": "Update Rspack development test manifest",
+        "body": "This auto-generated PR updates the development integration test manifest used when testing Rspack.",
+        "html_url": "https://github.com/vercel/next.js/pull/89027",
+        "created_at": "2026-01-26T07:06:43Z"
+      },
+      {
+        "id": 3854573348,
+        "title": "feat(next/server): add getSourcemappedStack API",
+        "body": "### What?\n\nAdd a new public API `getSourcemappedStack(error)` to `next/server` that allows users to programmatically obtain sourcemapped stack traces.\n\n### Why?\n\nCustom loggers (pino, Datadog, OpenTelemetry) cannot access sourcemapped stacks because `error.stack` returns minified output. This is due to Next.js overriding `Error.prepareStackTrace` to return unsourcemapped stacks (for debugger compatibility).\n\nCurrently, sourcemapping only happens when errors are inspected via `console.log(error)`, but custom loggers access `error.stack` directly.\n\n### How?\n\n- Export the existing internal `parseAndSourceMap()` function from `patch-error-inspect.ts`\n- Create a thin public wrapper `getSourcemappedStack()` with a clean API\n- Default `colors: false` for compatibility with log aggregators\n\n#### Usage\n\n```ts\nimport { getSourcemappedStack } from 'next/server'\n\ntry {\n  await riskyOperation()\n} catch (error) {\n  logger.error({\n    message: error.message,\n    stack: getSourcemappedStack(error as Error)\n  })\n}\n```\n\n#### Changes\n\n- **New:** `packages/next/src/server/get-sourcemapped-stack.ts`\n- **Modified:** `packages/next/src/server/patch-error-inspect.ts` - export `parseAndSourceMap`\n- **Modified:** `packages/next/server.js` and `server.d.ts` - add exports\n\n#### Test plan\n\n- [x] E2E test added in `test/e2e/app-dir/server-source-maps/`\n- [x] Test verifies sourcemapped output contains original file paths and function names\n\nRef #74646",
+        "html_url": "https://github.com/vercel/next.js/pull/89024",
+        "created_at": "2026-01-26T05:32:30Z"
+      },
+      {
+        "id": 3853623014,
+        "title": "[turbopack] remove the `_backend` field from TaskGuardImpl",
+        "body": "Remove the field and corresponding generic type parameter.  These are unused as of #88492",
+        "html_url": "https://github.com/vercel/next.js/pull/89015",
+        "created_at": "2026-01-25T17:54:16Z"
+      },
+      {
+        "id": 3852451541,
+        "title": "Fix: logging `AggregateError` doesn't include `[errors]`",
+        "body": "- Fixes https://github.com/vercel/next.js/issues/84464\r\n\r\n## Summary\r\n\r\nThis fixes a bug where Next.js overrides Node's `util.inspect` (to rewrite the stack trace), but that override accidentally omits the `errors` property of an `AggregateError`.\r\n\r\n`console.error(myAggregateError)` now includes `[errors]`, matching Node's behavior.\r\n\r\n\r\n### Changes\r\n\r\n1. Special-cased `AggregateError` in the `util.inspect` patch to maintain the `errors` property.\r\n2. Fixed a miscalculation on `depth` in the `util.inspect` patch which caused nested errors in `Error.cause` and `AggregateError.errors` to truncate in weird ways and at the wrong depth.\r\n3. Added unit tests which demonstrate these are now aligned to Node's `util.inspect` behavior.\r\n\r\n## Background\r\n\r\nWhen logging an `AggregateError`, it should print an `[errors]` object.\r\n\r\n```ts\r\nconst error1 = new Error(\"Error 1\");\r\nconst error2 = new TypeError(\"Error 2\");\r\nconst myAggregateError = new AggregateError([error1, error2], \"Multiple errors:\");\r\n\r\nconsole.error(myAggregateError);\r\n```\r\n\r\n```\r\nAggregateError: Multiple errors:\r\n    at x (.next/server/app/api/log/route.js:1:1569) {\r\n  [errors]: [\r\n    Error: Error 1\r\n        at x (.next/server/app/api/log/route.js:1:1569)\r\n    TypeError: Error 2\r\n        at x (.next/server/app/api/log/route.js:1:1588)\r\n  ]\r\n}\r\n```\r\n\r\nHowever, the `[errors]` object is totally omitted in Next.js production backends today:\r\n\r\n```\r\nAggregateError: Multiple errors:\r\n    at x (.next/server/app/api/log/route.js:1:1569)\r\n```\r\n\r\nThis PR ensures `console.error(myAggregateError)` now includes `[errors]`, matching Node's behavior.\r\n\r\n## Are there other omissions like this?\r\n\r\nNo:\r\n\r\n1. `Error.cause` is already special-cased in the patch function.\r\n2. Only `AggregateError` needs this special treatment (and e.g., `TypeError` does not), because `AggregateError` is the only built-in error object that has [its own instance property](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AggregateError/errors). That property is non-enumerable, so it is not handled by this logic:\r\n    https://github.com/vercel/next.js/blob/f51e3acf961c9bbcab68aab6078c9267d230db21/packages/next/src/server/patch-error-inspect.ts#L465-L471\r\n\r\n## Tests\r\n\r\nAdded unit tests to test for consistency between `util.inspect` and the patched `util.inspect`. The test suite runs twice: once against the original `util.inspect`, and then again for the patched version of `util.inspect`, demonstrating they are consistent (stack trace aside).\r\n\r\n<details>\r\n\r\n<summary>Unit test results before the bugfix (note that \"Original util.inspect\" tests pass, meaning the tests are aligned to default Node behavior, and the patch was breaking that behavior)</summary>\r\n\r\n```console\r\n$ pnpm jest patch-error-inspect\r\n\r\n FAIL   Turbopack  packages/next/src/server/patch-error-inspect.test.ts\r\n  patch-error-inspect\r\n    Original `util.inspect`\r\n      Regular Error\r\n        ✓ should preserve message formatting for regular Error objects (3 ms)\r\n        ✓ should preserve cause property for regular Error objects (1 ms)\r\n      TypeError\r\n        ✓ should preserve name for TypeError\r\n      Deep Error\r\n        ✓ should collapse deeply nested errors (1 ms)\r\n      AggregateError\r\n        ✓ should preserve errors property when formatting AggregateError with cause (1 ms)\r\n        ✓ should preserve errors property when formatting empty AggregateError\r\n    Patched `util.inspect`\r\n      Regular Error\r\n        ✓ should preserve message formatting for regular Error objects (2 ms)\r\n        ✓ should preserve cause property for regular Error objects (1 ms)\r\n      TypeError\r\n        ✓ should preserve name for TypeError\r\n      Deep Error\r\n        ✕ should collapse deeply nested errors (2 ms)\r\n      AggregateError\r\n        ✕ should preserve errors property when formatting AggregateError with cause (1 ms)\r\n        ✕ should preserve errors property when formatting empty AggregateError\r\n\r\n  ● patch-error-inspect › Patched `util.inspect` › Deep Error › should collapse deeply nested errors\r\n\r\n    expect(received).toContain(expected) // indexOf\r\n\r\n    Expected substring: \"[cause]: [Error]\"\r\n    Received string:    \"Error: Depth 0 error\r\n        at Object.<anonymous> (packages/next/src/server/patch-error-inspect.test.ts:101:32)\r\n        at new Promise (<anonymous>) {\r\n      [cause]: Error: Depth 1 error\r\n          at Object.<anonymous> (packages/next/src/server/patch-error-inspect.test.ts:98:32)\r\n          at new Promise (<anonymous>) {\r\n        [cause]: Error: Depth 2 error\r\n            at Object.<anonymous> (packages/next/src/server/patch-error-inspect.test.ts:95:32)\r\n            at new Promise (<anonymous>) {\r\n          [cause]: Error: Depth 3 error\r\n              at Object.<anonymous> (packages/next/src/server/patch-error-inspect.test.ts:92:32)\r\n              at new Promise (<anonymous>) {\r\n            [cause]: Error: Depth 4 error\r\n                at Object.<anonymous> (packages/next/src/server/patch-error-inspect.test.ts:91:32)\r\n                at new Promise (<anonymous>)\r\n          }\r\n        }\r\n      }\r\n    }\"\r\n\r\n    \r\n\r\n      at Object.<anonymous> (../packages/next/src/server/patch-error-inspect.test.ts:111:35)\r\n\r\n  ● patch-error-inspect › Patched `util.inspect` › AggregateError › should preserve errors property when formatting AggregateError with cause\r\n\r\n    expect(received).toContain(expected) // indexOf\r\n\r\n    Expected substring: \"[errors]:\"\r\n    Received string:    \"AggregateError: Multiple errors:\r\n        at Object.<anonymous> (packages/next/src/server/patch-error-inspect.test.ts:121:40)\r\n        at new Promise (<anonymous>) {\r\n      [cause]: Error: Root error\r\n          at Object.<anonymous> (packages/next/src/server/patch-error-inspect.test.ts:120:35)\r\n          at new Promise (<anonymous>)\r\n    }\"\r\n\r\n    \r\n\r\n      at Object.<anonymous> (../packages/next/src/server/patch-error-inspect.test.ts:129:35)\r\n\r\n  ● patch-error-inspect › Patched `util.inspect` › AggregateError › should preserve errors property when formatting empty AggregateError\r\n\r\n    expect(received).toContain(expected) // indexOf\r\n\r\n    Expected substring: \"[errors]:\"\r\n    Received string:    \"AggregateError: No errors\r\n        at Object.<anonymous> (packages/next/src/server/patch-error-inspect.test.ts:136:40)\r\n        at new Promise (<anonymous>)\"\r\n\r\n    \r\n\r\n      at Object.<anonymous> (../packages/next/src/server/patch-error-inspect.test.ts:139:35)\r\n\r\nTest Suites: 1 failed, 1 total\r\nTests:       3 failed, 9 passed, 12 total\r\nSnapshots:   0 total\r\nTime:        0.131 s, estimated 1 s\r\nRan all test suites matching /patch-error-inspect/i.\r\n```\r\n\r\n</details>",
+        "html_url": "https://github.com/vercel/next.js/pull/88999",
+        "created_at": "2026-01-25T02:52:17Z"
+      }
+    ],
+    "scanned_at": "2026-01-27T11:56:20.868Z"
+  }
+}
